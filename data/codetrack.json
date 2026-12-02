@@ -1,0 +1,1244 @@
+{
+  "users": [
+    {
+      "id": "usr_22u9o1y",
+      "name": "John Doe",
+      "email": "john@example.com",
+      "passwordHash": "$2b$10$y5A4BAZehnFeq5DZ8GaMLOqEcvHKSGUXMlNnMRlggWxRqOsJ0fWbi",
+      "role": "USER",
+      "createdAt": "2026-10-31T05:32:31.127Z"
+    },
+    {
+      "id": "usr_bll9wyj",
+      "name": "CodeTrack Tester",
+      "email": "tester@example.com",
+      "passwordHash": "$2b$10$nywyNUMgPh0Etbjcgu8fXO6IPNqccLTjAgGDH7vYGB2XpHDbHdmYC",
+      "role": "USER",
+      "createdAt": "2026-10-31T05:34:01.246Z"
+    },
+    {
+      "id": "usr_y72vl9g",
+      "name": "abhilash",
+      "email": "gabhilashji123@gmail.com",
+      "passwordHash": "$2b$10$QS1YoleRx4fPFK7ETknuN.UX1j7hI7O3kIVPuqabkbQSANU/9ng3C",
+      "role": "USER",
+      "createdAt": "2026-10-31T06:59:09.094Z"
+    },
+    {
+      "id": "usr_2yn95ru",
+      "name": "Test User",
+      "email": "testuser@example.com",
+      "passwordHash": "$2b$10$BP4ic8HHsGpTsF3.IK.8WOwnTK5obDf0E9fUvhNCqXn/n4vC7O6bW",
+      "role": "USER",
+      "createdAt": "2026-11-14T16:03:14.556Z"
+    },
+    {
+      "id": "user_admin_f8vsbli",
+      "name": "CodeTrack Administrator",
+      "email": "admin@codetrack.dev",
+      "passwordHash": "$2b$10$WnNEUnjEs4Ur5.XGtaJYAO3ERPC1gtLC4rmHg5Uyk5a3mx1XwmZZC",
+      "role": "ADMIN",
+      "createdAt": "2026-11-26T13:50:37.493Z"
+    },
+    {
+      "id": "usr_pw2oq9k",
+      "name": "Course Client",
+      "email": "courseclient_1795701725@example.com",
+      "passwordHash": "$2b$10$DpIAqSXnccKoqAxUcfMkv.LOM7gPWaH1AaIkbr4vv8SvJJ8GbEoEW",
+      "role": "USER",
+      "createdAt": "2026-11-26T14:02:05.650Z"
+    },
+    {
+      "id": "usr_xndypdz",
+      "name": "komal",
+      "email": "24pa1a4563@vishnu.edu.in",
+      "passwordHash": "$2b$10$gAtJ0sUjINPCxh1SY5vIvu9td5pQvewBWSIvYGyFfneUkupib.GkK",
+      "role": "USER",
+      "createdAt": "2026-11-28T15:44:34.132Z"
+    }
+  ],
+  "platformLinks": [
+    {
+      "id": "link_m8okcet",
+      "userId": "usr_22u9o1y",
+      "platform": "CODEFORCES",
+      "username": "tourist",
+      "verificationCode": "CT-NSKTDC",
+      "codeExpiresAt": "2026-10-31T06:02:43.295Z",
+      "verified": false
+    },
+    {
+      "id": "link_micmn8h",
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "username": "tourist",
+      "verificationCode": "CT-ACXH95",
+      "codeExpiresAt": "2026-10-31T06:04:49.475Z",
+      "verified": true,
+      "verifiedAt": "2026-10-31T05:34:54.187Z",
+      "lastSyncedAt": "2026-10-31T05:36:05.347Z"
+    },
+    {
+      "id": "link_f53prfo",
+      "userId": "user_admin_f8vsbli",
+      "platform": "LEETCODE",
+      "username": "s9vAM51lRI",
+      "verificationCode": "CT-422ZJA",
+      "codeExpiresAt": "2026-12-02T15:36:02.630Z",
+      "verified": true,
+      "verifiedAt": "2026-12-02T15:06:23.510Z",
+      "lastSyncedAt": "2026-12-02T15:08:58.816Z"
+    }
+  ],
+  "problems": [
+    {
+      "platform": "LEETCODE",
+      "externalId": "two-sum",
+      "title": "Two Sum",
+      "url": "https://leetcode.com/problems/two-sum/",
+      "difficulty": "Easy",
+      "topics": [
+        "Array",
+        "Hash Table"
+      ],
+      "active": false,
+      "id": "prob_ul1sk1r",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "LEETCODE",
+      "externalId": "valid-parentheses",
+      "title": "Valid Parentheses",
+      "url": "https://leetcode.com/problems/valid-parentheses/",
+      "difficulty": "Easy",
+      "topics": [
+        "String",
+        "Stack"
+      ],
+      "active": true,
+      "id": "prob_57pnq6m",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "LEETCODE",
+      "externalId": "merge-two-sorted-lists",
+      "title": "Merge Two Sorted Lists",
+      "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+      "difficulty": "Easy",
+      "topics": [
+        "Linked List",
+        "Recursion"
+      ],
+      "active": true,
+      "id": "prob_ozqd0we",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "LEETCODE",
+      "externalId": "best-time-to-buy-and-sell-stock",
+      "title": "Best Time to Buy and Sell Stock",
+      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+      "difficulty": "Easy",
+      "topics": [
+        "Array",
+        "Dynamic Programming"
+      ],
+      "active": true,
+      "id": "prob_gxpqmf3",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "LEETCODE",
+      "externalId": "invert-binary-tree",
+      "title": "Invert Binary Tree",
+      "url": "https://leetcode.com/problems/invert-binary-tree/",
+      "difficulty": "Easy",
+      "topics": [
+        "Tree",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Binary Tree"
+      ],
+      "active": true,
+      "id": "prob_9k2j8u5",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "LEETCODE",
+      "externalId": "3sum",
+      "title": "3Sum",
+      "url": "https://leetcode.com/problems/3sum/",
+      "difficulty": "Medium",
+      "topics": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "active": true,
+      "id": "prob_wvml5vw",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "LEETCODE",
+      "externalId": "container-with-most-water",
+      "title": "Container With Most Water",
+      "url": "https://leetcode.com/problems/container-with-most-water/",
+      "difficulty": "Medium",
+      "topics": [
+        "Array",
+        "Two Pointers",
+        "Greedy"
+      ],
+      "active": true,
+      "id": "prob_78re8ur",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "LEETCODE",
+      "externalId": "group-anagrams",
+      "title": "Group Anagrams",
+      "url": "https://leetcode.com/problems/group-anagrams/",
+      "difficulty": "Medium",
+      "topics": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Sorting"
+      ],
+      "active": true,
+      "id": "prob_1o0fa8y",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "LEETCODE",
+      "externalId": "trapping-rain-water",
+      "title": "Trapping Rain Water",
+      "url": "https://leetcode.com/problems/trapping-rain-water/",
+      "difficulty": "Hard",
+      "topics": [
+        "Array",
+        "Two Pointers",
+        "Dynamic Programming",
+        "Stack",
+        "Monotonic Stack"
+      ],
+      "active": true,
+      "id": "prob_ohb9yhl",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "4_A",
+      "title": "Watermelon",
+      "url": "https://codeforces.com/problemset/problem/4/A",
+      "difficulty": "Easy",
+      "topics": [
+        "brute force",
+        "math"
+      ],
+      "active": true,
+      "id": "prob_bkhhzdw",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "71_A",
+      "title": "Way Too Long Words",
+      "url": "https://codeforces.com/problemset/problem/71/A",
+      "difficulty": "Easy",
+      "topics": [
+        "strings"
+      ],
+      "active": true,
+      "id": "prob_lvwp6t6",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "231_A",
+      "title": "Team",
+      "url": "https://codeforces.com/problemset/problem/231/A",
+      "difficulty": "Easy",
+      "topics": [
+        "brute force",
+        "greedy"
+      ],
+      "active": true,
+      "id": "prob_pddleow",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "158_A",
+      "title": "Next Round",
+      "url": "https://codeforces.com/problemset/problem/158/A",
+      "difficulty": "Easy",
+      "topics": [
+        "special problem",
+        "implementation"
+      ],
+      "active": true,
+      "id": "prob_j8mxz7q",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "263_A",
+      "title": "Beautiful Matrix",
+      "url": "https://codeforces.com/problemset/problem/263/A",
+      "difficulty": "Easy",
+      "topics": [
+        "implementation"
+      ],
+      "active": true,
+      "id": "prob_8ere5rg",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "1_A",
+      "title": "Theatre Square",
+      "url": "https://codeforces.com/problemset/problem/1/A",
+      "difficulty": "Medium",
+      "topics": [
+        "math"
+      ],
+      "active": true,
+      "id": "prob_n5froff",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "118_A",
+      "title": "String Task",
+      "url": "https://codeforces.com/problemset/problem/118/A",
+      "difficulty": "Medium",
+      "topics": [
+        "implementation",
+        "strings"
+      ],
+      "active": true,
+      "id": "prob_eqrjfef",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "96_A",
+      "title": "Football",
+      "url": "https://codeforces.com/problemset/problem/96/A",
+      "difficulty": "Medium",
+      "topics": [
+        "implementation",
+        "strings"
+      ],
+      "active": true,
+      "id": "prob_ykb1om6",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "69_A",
+      "title": "Young Physicist",
+      "url": "https://codeforces.com/problemset/problem/69/A",
+      "difficulty": "Medium",
+      "topics": [
+        "math",
+        "implementation"
+      ],
+      "active": true,
+      "id": "prob_vsozbwr",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "479_A",
+      "title": "Expression",
+      "url": "https://codeforces.com/problemset/problem/479/A",
+      "difficulty": "Hard",
+      "topics": [
+        "brute force",
+        "math"
+      ],
+      "active": true,
+      "id": "prob_85r8fep",
+      "createdAt": "2026-10-31T05:32:23.268Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "1_B",
+      "title": "Spreadsheet",
+      "url": "https://codeforces.com/contest/1/problem/B",
+      "difficulty": "Medium",
+      "topics": [
+        "implementation",
+        "math"
+      ],
+      "active": true,
+      "createdBy": "user_admin_agxnt4b",
+      "id": "prob_d481soy",
+      "createdAt": "2026-10-31T05:35:07.094Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "2261_E",
+      "title": "What Does the Cow Say?",
+      "url": "https://codeforces.com/contest/2261/problem/E",
+      "difficulty": "Medium",
+      "topics": [
+        "binary search",
+        "data structures",
+        "dfs and similar",
+        "greedy",
+        "trees"
+      ],
+      "active": true,
+      "createdBy": "user_admin_agxnt4b",
+      "id": "prob_p2bsb20",
+      "createdAt": "2026-10-31T05:35:31.011Z"
+    },
+    {
+      "platform": "LEETCODE",
+      "externalId": "twisted-mirror-path-count",
+      "title": "Twisted Mirror Path Count",
+      "url": "https://leetcode.com/problems/twisted-mirror-path-count/description/?envType=daily-question&envId=2026-10-31",
+      "difficulty": "Medium",
+      "topics": [
+        "Array",
+        "Dynamic Programming",
+        "Matrix"
+      ],
+      "active": true,
+      "createdBy": "user_admin_6j87252",
+      "id": "prob_0dcd4ut",
+      "createdAt": "2026-10-31T06:52:31.837Z"
+    },
+    {
+      "platform": "LEETCODE",
+      "externalId": "maximum-subarray",
+      "title": "Maximum Subarray",
+      "url": "https://leetcode.com/problems/maximum-subarray/",
+      "difficulty": "Medium",
+      "topics": [
+        "Array",
+        "Dynamic Programming"
+      ],
+      "active": true,
+      "id": "prob_a6y5fym",
+      "createdAt": "2026-11-26T13:44:14.774Z"
+    },
+    {
+      "platform": "LEETCODE",
+      "externalId": "median-of-two-sorted-arrays",
+      "title": "Median of Two Sorted Arrays",
+      "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+      "difficulty": "Hard",
+      "topics": [
+        "Array",
+        "Binary Search"
+      ],
+      "active": true,
+      "id": "prob_kzndcdk",
+      "createdAt": "2026-11-26T13:44:14.776Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "50_A",
+      "title": "Domino piling",
+      "url": "https://codeforces.com/problemset/problem/50/A",
+      "difficulty": "Easy",
+      "topics": [
+        "greedy",
+        "math"
+      ],
+      "active": true,
+      "id": "prob_sr5mj3x",
+      "createdAt": "2026-11-26T13:44:14.776Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "282_A",
+      "title": "Bit++",
+      "url": "https://codeforces.com/problemset/problem/282/A",
+      "difficulty": "Easy",
+      "topics": [
+        "implementation"
+      ],
+      "active": true,
+      "id": "prob_jpcifu8",
+      "createdAt": "2026-11-26T13:44:14.776Z"
+    },
+    {
+      "platform": "CODEFORCES",
+      "externalId": "112_A",
+      "title": "Petya and Strings",
+      "url": "https://codeforces.com/problemset/problem/112/A",
+      "difficulty": "Easy",
+      "topics": [
+        "strings"
+      ],
+      "active": true,
+      "id": "prob_gx59g7f",
+      "createdAt": "2026-11-26T13:44:14.776Z"
+    },
+    {
+      "platform": "GEEKSFORGEEKS",
+      "externalId": "two-sum",
+      "title": "Two Sum",
+      "url": "https://www.geeksforgeeks.org/problems/two-sum/",
+      "difficulty": "Easy",
+      "topics": [
+        "Array",
+        "Hashing"
+      ],
+      "active": true,
+      "id": "prob_47o2xm8",
+      "createdAt": "2026-11-29T05:32:57.530Z"
+    },
+    {
+      "platform": "GEEKSFORGEEKS",
+      "externalId": "reverse-an-array",
+      "title": "Reverse an Array",
+      "url": "https://www.geeksforgeeks.org/problems/reverse-an-array/",
+      "difficulty": "Easy",
+      "topics": [
+        "Array"
+      ],
+      "active": true,
+      "id": "prob_0mrpr4o",
+      "createdAt": "2026-11-29T05:32:57.531Z"
+    },
+    {
+      "platform": "GEEKSFORGEEKS",
+      "externalId": "missing-number-in-array1416",
+      "title": "Missing Number in Array",
+      "url": "https://www.geeksforgeeks.org/problems/missing-number-in-array1416/",
+      "difficulty": "Easy",
+      "topics": [
+        "Array",
+        "Math"
+      ],
+      "active": true,
+      "id": "prob_4cudvah",
+      "createdAt": "2026-11-29T05:32:57.531Z"
+    },
+    {
+      "platform": "GEEKSFORGEEKS",
+      "externalId": "key-pair5616",
+      "title": "key-pair5616",
+      "url": "https://www.geeksforgeeks.org/problems/key-pair5616/1",
+      "difficulty": "Medium",
+      "topics": [],
+      "active": true,
+      "createdBy": "user_admin_f8vsbli",
+      "id": "prob_05hou3d",
+      "createdAt": "2026-11-29T05:40:45.180Z"
+    },
+    {
+      "platform": "LEETCODE",
+      "externalId": "longest-substring-without-repeating-characters",
+      "title": "Longest Substring Without Repeating Characters",
+      "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/description/",
+      "difficulty": "Easy",
+      "topics": [
+        "Arrays"
+      ],
+      "category": "Arrays",
+      "youtubeUrl": "https://youtu.be/-zSxTJkcdAo?si=mAtE2R2fAH8CHXh_",
+      "active": true,
+      "createdBy": "user_admin_f8vsbli",
+      "id": "prob_sxa1988",
+      "createdAt": "2026-12-02T15:04:25.524Z"
+    }
+  ],
+  "userProblemStatus": [
+    {
+      "id": "ups_9bt9p68",
+      "userId": "usr_22u9o1y",
+      "problemId": "prob_ul1sk1r",
+      "status": "STARTED",
+      "startedAt": "2026-10-31T05:32:38.836Z"
+    },
+    {
+      "id": "ups_mwhspv3",
+      "userId": "usr_bll9wyj",
+      "problemId": "prob_d481soy",
+      "status": "STARTED",
+      "startedAt": "2026-10-31T05:35:10.542Z"
+    },
+    {
+      "id": "ups_wastoxj",
+      "userId": "usr_bll9wyj",
+      "problemId": "prob_p2bsb20",
+      "status": "SOLVED",
+      "startedAt": "2026-10-31T05:35:35.323Z",
+      "solvedAt": "2026-10-17T15:28:48.000Z"
+    },
+    {
+      "id": "ups_yt9r00d",
+      "userId": "user_admin_f8vsbli",
+      "problemId": "prob_47o2xm8",
+      "status": "STARTED",
+      "startedAt": "2026-11-29T05:37:49.241Z"
+    },
+    {
+      "id": "ups_sz9dt30",
+      "userId": "user_admin_f8vsbli",
+      "problemId": "prob_05hou3d",
+      "status": "SOLVED",
+      "startedAt": "2026-11-29T05:40:57.045Z",
+      "solvedAt": "2026-11-29T05:41:20.138Z"
+    },
+    {
+      "id": "ups_e869ba8",
+      "userId": "user_admin_f8vsbli",
+      "problemId": "prob_8ere5rg",
+      "status": "STARTED",
+      "startedAt": "2026-12-02T13:45:39.316Z"
+    },
+    {
+      "id": "ups_qtd9b99",
+      "userId": "user_admin_f8vsbli",
+      "problemId": "prob_sxa1988",
+      "status": "SOLVED",
+      "startedAt": "2026-12-02T15:06:50.305Z",
+      "solvedAt": "2026-12-02T15:08:41.000Z"
+    }
+  ],
+  "userSnapshots": [
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-10-31",
+      "totalSolved": 677,
+      "easy": 176,
+      "medium": 170,
+      "hard": 331,
+      "rating": 3382,
+      "contests": 310,
+      "id": "snap_fp4ou7o",
+      "createdAt": "2026-10-31T05:34:54.770Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2024-03-15",
+      "totalSolved": 6,
+      "easy": 1,
+      "medium": 2,
+      "hard": 3,
+      "id": "snap_t6t5srg",
+      "createdAt": "2026-10-31T05:34:55.120Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2024-03-30",
+      "totalSolved": 45,
+      "easy": 11,
+      "medium": 10,
+      "hard": 24,
+      "rating": 3565,
+      "id": "snap_mlz50gh",
+      "createdAt": "2026-10-31T05:34:55.121Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2024-05-13",
+      "totalSolved": 84,
+      "easy": 20,
+      "medium": 20,
+      "hard": 44,
+      "id": "snap_9xqijo5",
+      "createdAt": "2026-10-31T05:34:55.121Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2024-06-12",
+      "totalSolved": 118,
+      "easy": 29,
+      "medium": 30,
+      "hard": 59,
+      "id": "snap_rxxp8bg",
+      "createdAt": "2026-10-31T05:34:55.121Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2024-06-30",
+      "totalSolved": 146,
+      "easy": 36,
+      "medium": 38,
+      "hard": 72,
+      "rating": 3803,
+      "id": "snap_0zfjaoi",
+      "createdAt": "2026-10-31T05:34:55.121Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2024-07-20",
+      "totalSolved": 175,
+      "easy": 45,
+      "medium": 47,
+      "hard": 83,
+      "id": "snap_aojbzx9",
+      "createdAt": "2026-10-31T05:34:55.121Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2024-08-13",
+      "totalSolved": 220,
+      "easy": 52,
+      "medium": 60,
+      "hard": 108,
+      "id": "snap_ps1t5ib",
+      "createdAt": "2026-10-31T05:34:55.122Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2024-10-06",
+      "totalSolved": 255,
+      "easy": 62,
+      "medium": 69,
+      "hard": 124,
+      "id": "snap_dr9j9kd",
+      "createdAt": "2026-10-31T05:34:55.122Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2024-11-23",
+      "totalSolved": 292,
+      "easy": 72,
+      "medium": 77,
+      "hard": 143,
+      "rating": 3993,
+      "id": "snap_y63vpmr",
+      "createdAt": "2026-10-31T05:34:55.122Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-01-20",
+      "totalSolved": 333,
+      "easy": 82,
+      "medium": 87,
+      "hard": 164,
+      "rating": 3841,
+      "id": "snap_dnq8d2a",
+      "createdAt": "2026-10-31T05:34:55.122Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-03-02",
+      "totalSolved": 365,
+      "easy": 92,
+      "medium": 94,
+      "hard": 179,
+      "id": "snap_0pez9p0",
+      "createdAt": "2026-10-31T05:34:55.122Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-04-19",
+      "totalSolved": 404,
+      "easy": 102,
+      "medium": 103,
+      "hard": 199,
+      "rating": 3761,
+      "id": "snap_nttsvdr",
+      "createdAt": "2026-10-31T05:34:55.122Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-06-12",
+      "totalSolved": 434,
+      "easy": 112,
+      "medium": 111,
+      "hard": 211,
+      "id": "snap_x2wr8qb",
+      "createdAt": "2026-10-31T05:34:55.122Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-08-10",
+      "totalSolved": 472,
+      "easy": 122,
+      "medium": 121,
+      "hard": 229,
+      "id": "snap_tp62qxg",
+      "createdAt": "2026-10-31T05:34:55.123Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-10-05",
+      "totalSolved": 510,
+      "easy": 134,
+      "medium": 131,
+      "hard": 245,
+      "id": "snap_bz63c5j",
+      "createdAt": "2026-10-31T05:34:55.123Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-10-06",
+      "totalSolved": 511,
+      "easy": 134,
+      "medium": 131,
+      "hard": 246,
+      "id": "snap_zdnpn2w",
+      "createdAt": "2026-10-31T05:34:55.123Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-10-12",
+      "totalSolved": 517,
+      "easy": 136,
+      "medium": 132,
+      "hard": 249,
+      "rating": 3629,
+      "id": "snap_f5hiph2",
+      "createdAt": "2026-10-31T05:34:55.123Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-10-30",
+      "totalSolved": 524,
+      "easy": 138,
+      "medium": 134,
+      "hard": 252,
+      "rating": 3747,
+      "id": "snap_ikb33mc",
+      "createdAt": "2026-10-31T05:34:55.123Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-11-06",
+      "totalSolved": 530,
+      "easy": 140,
+      "medium": 136,
+      "hard": 254,
+      "rating": 3652,
+      "id": "snap_oq4rs5l",
+      "createdAt": "2026-10-31T05:34:55.123Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-11-07",
+      "totalSolved": 531,
+      "easy": 140,
+      "medium": 136,
+      "hard": 255,
+      "id": "snap_fx92eqr",
+      "createdAt": "2026-10-31T05:34:55.123Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-11-23",
+      "totalSolved": 540,
+      "easy": 142,
+      "medium": 138,
+      "hard": 260,
+      "rating": 3757,
+      "id": "snap_2xxn06p",
+      "createdAt": "2026-10-31T05:34:55.124Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-11-28",
+      "totalSolved": 541,
+      "easy": 142,
+      "medium": 139,
+      "hard": 260,
+      "id": "snap_ihljwki",
+      "createdAt": "2026-10-31T05:34:55.124Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-12-19",
+      "totalSolved": 549,
+      "easy": 144,
+      "medium": 141,
+      "hard": 264,
+      "rating": 3718,
+      "id": "snap_kjsjdp4",
+      "createdAt": "2026-10-31T05:34:55.124Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2025-12-27",
+      "totalSolved": 556,
+      "easy": 146,
+      "medium": 143,
+      "hard": 267,
+      "rating": 3583,
+      "id": "snap_zpxovj8",
+      "createdAt": "2026-10-31T05:34:55.124Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-01-07",
+      "totalSolved": 563,
+      "easy": 148,
+      "medium": 144,
+      "hard": 271,
+      "rating": 3478,
+      "id": "snap_d5to8om",
+      "createdAt": "2026-10-31T05:34:55.124Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-01-17",
+      "totalSolved": 569,
+      "easy": 149,
+      "medium": 146,
+      "hard": 274,
+      "rating": 3513,
+      "id": "snap_7n51hw4",
+      "createdAt": "2026-10-31T05:34:55.124Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-01-29",
+      "totalSolved": 575,
+      "easy": 151,
+      "medium": 148,
+      "hard": 276,
+      "rating": 3533,
+      "id": "snap_zsg4h6t",
+      "createdAt": "2026-10-31T05:34:55.124Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-02-11",
+      "totalSolved": 583,
+      "easy": 153,
+      "medium": 149,
+      "hard": 281,
+      "rating": 3593,
+      "id": "snap_c1rhrmz",
+      "createdAt": "2026-10-31T05:34:55.125Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-02-23",
+      "totalSolved": 592,
+      "easy": 154,
+      "medium": 151,
+      "hard": 287,
+      "rating": 3718,
+      "id": "snap_6h4v314",
+      "createdAt": "2026-10-31T05:34:55.125Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-03-08",
+      "totalSolved": 600,
+      "easy": 156,
+      "medium": 153,
+      "hard": 291,
+      "rating": 3719,
+      "id": "snap_cqel38c",
+      "createdAt": "2026-10-31T05:34:55.125Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-03-28",
+      "totalSolved": 609,
+      "easy": 158,
+      "medium": 154,
+      "hard": 297,
+      "rating": 3755,
+      "id": "snap_s5mdzjm",
+      "createdAt": "2026-10-31T05:34:55.125Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-04-13",
+      "totalSolved": 614,
+      "easy": 159,
+      "medium": 156,
+      "hard": 299,
+      "rating": 3544,
+      "id": "snap_jc0sf02",
+      "createdAt": "2026-10-31T05:34:55.125Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-04-25",
+      "totalSolved": 621,
+      "easy": 161,
+      "medium": 158,
+      "hard": 302,
+      "rating": 3473,
+      "id": "snap_mf1d8s5",
+      "createdAt": "2026-10-31T05:34:55.125Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-05-23",
+      "totalSolved": 629,
+      "easy": 163,
+      "medium": 159,
+      "hard": 307,
+      "rating": 3431,
+      "id": "snap_tgr9htl",
+      "createdAt": "2026-10-31T05:34:55.125Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-06-18",
+      "totalSolved": 636,
+      "easy": 165,
+      "medium": 161,
+      "hard": 310,
+      "rating": 3488,
+      "id": "snap_rre259x",
+      "createdAt": "2026-10-31T05:34:55.126Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-06-27",
+      "totalSolved": 640,
+      "easy": 167,
+      "medium": 163,
+      "hard": 310,
+      "rating": 3439,
+      "id": "snap_pmz3nz2",
+      "createdAt": "2026-10-31T05:34:55.126Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-07-16",
+      "totalSolved": 648,
+      "easy": 169,
+      "medium": 164,
+      "hard": 315,
+      "rating": 3528,
+      "id": "snap_j5zmknr",
+      "createdAt": "2026-10-31T05:34:55.126Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-09-10",
+      "totalSolved": 649,
+      "easy": 169,
+      "medium": 164,
+      "hard": 316,
+      "id": "snap_ig5bcn8",
+      "createdAt": "2026-10-31T05:34:55.126Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-09-12",
+      "totalSolved": 654,
+      "easy": 170,
+      "medium": 165,
+      "hard": 319,
+      "rating": 3307,
+      "id": "snap_4gjga6a",
+      "createdAt": "2026-10-31T05:34:55.126Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-09-13",
+      "totalSolved": 655,
+      "easy": 170,
+      "medium": 165,
+      "hard": 320,
+      "id": "snap_2gw71s7",
+      "createdAt": "2026-10-31T05:34:55.126Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-09-16",
+      "totalSolved": 656,
+      "easy": 170,
+      "medium": 165,
+      "hard": 321,
+      "id": "snap_v6jgex6",
+      "createdAt": "2026-10-31T05:34:55.127Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-09-26",
+      "totalSolved": 661,
+      "easy": 172,
+      "medium": 167,
+      "hard": 322,
+      "rating": 3385,
+      "id": "snap_1re57p1",
+      "createdAt": "2026-10-31T05:34:55.127Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-10-10",
+      "totalSolved": 668,
+      "easy": 174,
+      "medium": 169,
+      "hard": 325,
+      "rating": 3346,
+      "id": "snap_nft3wuf",
+      "createdAt": "2026-10-31T05:34:55.127Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-10-17",
+      "totalSolved": 677,
+      "easy": 176,
+      "medium": 170,
+      "hard": 331,
+      "rating": 3382,
+      "id": "snap_cd2tky7",
+      "createdAt": "2026-10-31T05:34:55.127Z"
+    },
+    {
+      "userId": "user_admin_f8vsbli",
+      "platform": "GEEKSFORGEEKS",
+      "snapshotDate": "2026-11-29",
+      "totalSolved": 87,
+      "easy": 0,
+      "medium": 0,
+      "hard": 0,
+      "rating": 190,
+      "contests": null,
+      "id": "snap_zl7wj0l",
+      "createdAt": "2026-11-29T05:37:16.734Z"
+    },
+    {
+      "userId": "user_admin_f8vsbli",
+      "platform": "LEETCODE",
+      "snapshotDate": "2026-12-02",
+      "totalSolved": 290,
+      "easy": 124,
+      "medium": 148,
+      "hard": 18,
+      "rating": 1412,
+      "contests": 19,
+      "id": "snap_v4kg28t",
+      "createdAt": "2026-12-02T15:06:23.882Z"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "platform": "CODEFORCES",
+      "snapshotDate": "2026-12-02",
+      "totalSolved": 676,
+      "easy": 177,
+      "medium": 170,
+      "hard": 329,
+      "rating": 3408,
+      "contests": 311,
+      "id": "snap_8v0rm9q",
+      "createdAt": "2026-12-02T15:12:16.515Z"
+    }
+  ],
+  "syncLogs": [
+    {
+      "userId": "usr_bll9wyj",
+      "requestedAt": "2026-10-31T05:35:14.687Z",
+      "result": {
+        "status": "SUCCESS",
+        "message": "Checked 11 problems, 0 newly marked solved.",
+        "newlySolvedCount": 0,
+        "newlySolvedTitles": []
+      },
+      "id": "log_oonpu95"
+    },
+    {
+      "userId": "usr_bll9wyj",
+      "requestedAt": "2026-10-31T05:36:05.347Z",
+      "result": {
+        "status": "SUCCESS",
+        "message": "Checked 12 problems, 1 newly marked solved.",
+        "newlySolvedCount": 1,
+        "newlySolvedTitles": [
+          "What Does the Cow Say?"
+        ]
+      },
+      "id": "log_iqsi4kj"
+    },
+    {
+      "userId": "user_admin_f8vsbli",
+      "requestedAt": "2026-11-29T05:41:26.655Z",
+      "result": {
+        "status": "SUCCESS",
+        "message": "Checked 0 problems, 0 newly marked solved.",
+        "newlySolvedCount": 0,
+        "newlySolvedTitles": []
+      },
+      "id": "log_hfqg4a6"
+    },
+    {
+      "userId": "user_admin_f8vsbli",
+      "requestedAt": "2026-12-02T15:08:58.816Z",
+      "result": {
+        "status": "SUCCESS",
+        "message": "Checked 1 problems, 1 newly marked solved.",
+        "newlySolvedCount": 1,
+        "newlySolvedTitles": [
+          "Longest Substring Without Repeating Characters"
+        ]
+      },
+      "id": "log_z991tjj"
+    }
+  ],
+  "dailySyncCounters": [
+    {
+      "userId": "usr_bll9wyj",
+      "day": "2026-10-31",
+      "count": 2
+    },
+    {
+      "userId": "user_admin_f8vsbli",
+      "day": "2026-11-29",
+      "count": 1
+    },
+    {
+      "userId": "user_admin_f8vsbli",
+      "day": "2026-12-02",
+      "count": 1
+    }
+  ],
+  "updates": [],
+  "courseSections": [],
+  "leaderboardEnabled": true,
+  "leaderboardSettingExplicit": true
+}
