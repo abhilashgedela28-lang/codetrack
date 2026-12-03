@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, BookOpen, BookText, ChevronDown, Code2, Pencil, Plus, Trash2, Video, Link2 } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, BookOpen, BookText, ChevronDown, Code2, Pencil, Play, Plus, Trash2, Video, Link2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.js';
 import { CourseSection, CourseSectionType } from '../types/client.js';
 import { apiFetch } from '../utils/api.js';
@@ -272,7 +272,7 @@ export const CoursePage: React.FC = () => {
                         </div>
                         {chapter.content && <p className="text-sm text-slate-600 mt-3 whitespace-pre-wrap">{chapter.content}</p>}
                         {chapter.problemUrl && <a href={chapter.problemUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600"><Link2 className="w-3.5 h-3.5" />Problem link</a>}
-                        {chapter.youtubeUrl && <a href={chapter.youtubeUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-rose-600"><Video className="w-3.5 h-3.5" />Watch YouTube video</a>}
+                        {chapter.youtubeUrl && <a href={chapter.youtubeUrl} target="_blank" rel="noreferrer" className="group mt-3 inline-flex items-center gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-300 hover:bg-rose-100 hover:shadow-md"><span className="grid h-8 w-8 place-items-center rounded-lg bg-rose-600 text-white shadow-sm"><Play className="h-4 w-4 fill-current" /></span><span>Watch on YouTube</span><ArrowUpRight className="h-4 w-4 text-rose-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>}
                       </div>
                     ))}
                   </div>
