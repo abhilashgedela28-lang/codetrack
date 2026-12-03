@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext.js';
 import { Problem, Platform, Difficulty } from '../types/client.js';
-import { ExternalLink, RefreshCw, CheckCircle2, Clock, AlertCircle, Search, Filter, ShieldAlert, ChevronDown } from 'lucide-react';
+import { ExternalLink, RefreshCw, CheckCircle2, Clock, AlertCircle, Search, Filter, ShieldAlert, ChevronDown, Pencil } from 'lucide-react';
 import { apiFetch } from '../utils/api.js';
 
 interface PracticeProps {
@@ -9,7 +9,8 @@ interface PracticeProps {
 }
 
 export const Practice: React.FC<PracticeProps> = ({ onNavigate }) => {
-  const { links } = useAuth();
+  const { links, user } = useAuth();
+  const isAdmin = user?.role?.toUpperCase() === 'ADMIN';
   const [problems, setProblems] = useState<Problem[]>([]);
   const [allTopics, setAllTopics] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -215,13 +216,59 @@ export const Practice: React.FC<PracticeProps> = ({ onNavigate }) => {
     }
   };
 
-  // Group problems by concept category for container-style practice sections
-  const conceptGroups = problems.reduce<Record<string, Problem[]>>((groups, problem) => {
-    const category = problem.category || problem.topics[0] || 'General';
-    if (!groups[category]) groups[category] = [];
-    groups[category].push(problem);
+  // Group problems by category, then by subsection/topic for a nested practice display.
+  const conceptGroups = problems.reduce<Record<string, Record<string, Problem[]>>>((groups, problem) => {
+    const category = problem.category || problem.topics?.[0] || 'General';
+    const subtopic = problem.topics?.find(topic => topic !== category) || 'General';
+    if (!groups[category]) groups[category] = {};
+    if (!groups[category][subtopic]) groups[category][subtopic] = [];
+    groups[category][subtopic].push(problem);
     return groups;
   }, {});
+
+  const updateSectionName = async (category: string, subtopic: string | null, newName: string) => {
+    if (!isAdmin || !newName.trim()) return;
+    const name = newName.trim();
+    const categoryProblems = subtopic
+      ? (conceptGroups[category][subtopic] || [])
+      : problems.filter(problem => (problem.category || problem.topics?.[0] || 'General') === category);
+
+    try {
+      await Promise.all(categoryProblems.map(async problem => {
+        const nextCategory = subtopic ? category : name;
+        const nextSubtopic = subtopic ? name : (problem.topics?.find(topic => topic !== category) || 'General');
+        const topics = Array.from(new Set([nextCategory, nextSubtopic].filter(topic => topic && topic !== 'General')));
+        const res = await apiFetch(`/api/admin/problems/${problem.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: problem.title,
+            difficulty: problem.difficulty,
+            topics,
+            category: nextCategory,
+            youtubeUrl: problem.youtubeUrl || '',
+            active: problem.active,
+            url: problem.url,
+          }),
+        });
+        if (!res.ok) throw new Error('Unable to update one or more practice sections');
+      }));
+      setToastMessage({ type: 'success', text: subtopic ? 'Subsection renamed.' : 'Section renamed.' });
+      await loadProblems();
+    } catch (error) {
+      setToastMessage({ type: 'error', text: (error as Error).message });
+    }
+  };
+
+  const renameSection = (category: string) => {
+    const value = window.prompt('Rename section', category)?.trim();
+    if (value && value !== category) void updateSectionName(category, null, value);
+  };
+
+  const renameSubtopic = (category: string, subtopic: string) => {
+    const value = window.prompt('Rename subsection', subtopic)?.trim();
+    if (value && value !== subtopic) void updateSectionName(category, subtopic, value);
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
@@ -405,39 +452,88 @@ export const Practice: React.FC<PracticeProps> = ({ onNavigate }) => {
 
       {/* Topic dropdowns */}
       {!loading && problems.length > 0 && (
-        <div className="space-y-3">
-          {Object.entries(conceptGroups).map(([category, categoryProblems], index) => (
-            <details key={category} open={index === 0} className="group rounded-2xl border border-slate-700/80 bg-slate-900/80 overflow-hidden shadow-lg shadow-black/10 hover:border-indigo-500/50 transition-colors">
+        <div className="space-y-4">
+          {Object.entries(conceptGroups).map(([category, subtopics], categoryIndex) => (
+            <details key={category} open={categoryIndex === 0} className="group/category rounded-2xl border border-slate-700/80 bg-slate-900/80 overflow-hidden shadow-lg shadow-black/10 hover:border-indigo-500/50 transition-colors">
               <summary className="cursor-pointer list-none px-4 sm:px-5 py-4 flex items-center justify-between gap-3 select-none">
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="w-2 h-8 rounded-full bg-gradient-to-b from-indigo-400 to-cyan-400 shrink-0" />
-                  <div className="min-w-0"><h2 className="font-bold text-sm sm:text-base text-slate-100 truncate">{category}</h2><p className="text-[11px] text-slate-400 mt-0.5">{categoryProblems.length} practice problem(s)</p></div>
-                </div>
-                <ChevronDown className="w-5 h-5 text-slate-400 shrink-0 transition-transform group-open:rotate-180" />
-              </summary>
-              <div className="border-t border-slate-700/70 divide-y divide-slate-800">
-                {categoryProblems.map(problem => (
-                  <div key={problem.id} className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-800/60 transition-colors">
-                    <div className="min-w-0">
-                      <a href={problem.url} target="_blank" rel="noreferrer" className="font-semibold text-sm text-slate-100 hover:text-indigo-400 transition-colors">{problem.title}</a>
-                      <div className="mt-1 flex items-center gap-2 text-[11px] text-slate-400"><span className={problem.difficulty === 'Easy' ? 'text-emerald-400' : problem.difficulty === 'Medium' ? 'text-amber-400' : 'text-rose-400'}>{problem.difficulty}</span><span>•</span><span>LeetCode</span></div>
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      {problem.userStatus === 'SOLVED' ? (
-                        <span className="px-3 py-2 text-xs font-semibold rounded-lg border border-emerald-500/40 text-emerald-300 bg-emerald-500/10">Solved</span>
-                      ) : (
-                        <button
-                          onClick={() => void handleSync(problem.id)}
-                          disabled={syncing || remainingCooldown > 0}
-                          className="px-3 py-2 text-xs font-semibold rounded-lg border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 transition-colors disabled:opacity-50"
-                        >
-                          {syncing && syncTargetId === problem.id ? 'Checking...' : 'Sync'}
-                        </button>
-                      )}
-                      {problem.youtubeUrl && <a href={problem.youtubeUrl} target="_blank" rel="noreferrer" className="px-3 py-2 text-xs font-medium rounded-lg border border-rose-500/40 text-rose-300 hover:bg-rose-500/10 hover:border-rose-400 transition-colors">YouTube Solution</a>}
-                      <button onClick={() => handleSolve(problem)} className="px-3 py-2 text-xs font-semibold rounded-lg border border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/15 hover:border-indigo-400 transition-colors">Solve</button>
-                    </div>
+                  <div className="min-w-0">
+                    <h2 className="font-bold text-sm sm:text-base text-slate-100 truncate">{category}</h2>
+                    <p className="text-[11px] text-slate-400 mt-0.5">
+                      {Object.keys(subtopics).length} subsection(s) · {Object.values(subtopics).flat().length} problem(s)
+                    </p>
                   </div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  {isAdmin && (
+                    <button
+                      type="button"
+                      onClick={(event) => { event.preventDefault(); renameSection(category); }}
+                      className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10"
+                      aria-label={`Rename ${category} section`}
+                    >
+                      <Pencil className="w-4 h-4" />
+                    </button>
+                  )}
+                  <ChevronDown className="w-5 h-5 text-slate-400 shrink-0 transition-transform group-open/category:rotate-180" />
+                </div>
+              </summary>
+
+              <div className="border-t border-slate-700/70 p-3 sm:p-4 space-y-3">
+                {Object.entries(subtopics).map(([subtopic, subtopicProblems]) => (
+                  <details key={subtopic} open={subtopic === Object.keys(subtopics)[0]} className="group/subtopic rounded-xl border border-slate-700/80 bg-slate-950/50 overflow-hidden">
+                    <summary className="cursor-pointer list-none px-4 py-3 flex items-center justify-between gap-3 select-none bg-slate-800/40 hover:bg-slate-800/70 transition-colors">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="w-2 h-2 rounded-full bg-cyan-400 shrink-0" />
+                        <div className="min-w-0">
+                          <h3 className="text-sm font-semibold text-slate-100 truncate">{subtopic}</h3>
+                          <p className="text-[10px] text-slate-400 mt-0.5">{subtopicProblems.length} practice problem(s)</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {isAdmin && (
+                          <button
+                            type="button"
+                            onClick={(event) => { event.preventDefault(); renameSubtopic(category, subtopic); }}
+                            className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/10"
+                            aria-label={`Rename ${subtopic} subsection`}
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                        <ChevronDown className="w-4 h-4 text-slate-400 transition-transform group-open/subtopic:rotate-180" />
+                      </div>
+                    </summary>
+
+                    <div className="divide-y divide-slate-800">
+                      {subtopicProblems.map(problem => (
+                        <div key={problem.id} className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-800/60 transition-colors">
+                          <div className="min-w-0">
+                            <a href={problem.url} target="_blank" rel="noreferrer" className="font-semibold text-sm text-slate-100 hover:text-indigo-400 transition-colors">{problem.title}</a>
+                            <div className="mt-1 flex items-center gap-2 text-[11px] text-slate-400">
+                              <span className={problem.difficulty === 'Easy' ? 'text-emerald-400' : problem.difficulty === 'Medium' ? 'text-amber-400' : 'text-rose-400'}>{problem.difficulty}</span>
+                              <span>•</span>
+                              <span>LeetCode</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                            {problem.userStatus === 'SOLVED' ? (
+                              <span className="px-3 py-2 text-xs font-semibold rounded-lg border border-emerald-500/40 text-emerald-300 bg-emerald-500/10">Solved</span>
+                            ) : (
+                              <button onClick={() => void handleSync(problem.id)} disabled={syncing || remainingCooldown > 0} className="px-3 py-2 text-xs font-semibold rounded-lg border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 transition-colors disabled:opacity-50">
+                                {syncing && syncTargetId === problem.id ? 'Checking...' : 'Sync'}
+                              </button>
+                            )}
+                            {problem.youtubeUrl && (
+                              <a href={problem.youtubeUrl} target="_blank" rel="noreferrer" className="px-3 py-2 text-xs font-medium rounded-lg border border-rose-500/40 text-rose-300 hover:bg-rose-500/10 hover:border-rose-400 transition-colors">YouTube Solution</a>
+                            )}
+                            <button onClick={() => handleSolve(problem)} className="px-3 py-2 text-xs font-semibold rounded-lg border border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/15 hover:border-indigo-400 transition-colors">Solve</button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
                 ))}
               </div>
             </details>
