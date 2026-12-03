@@ -229,7 +229,7 @@ apiRouter.get('/practice/problems', requireAuth, (req: AuthenticatedRequest, res
   }
 
   const pageNum = Math.max(1, parseInt(page as string, 10) || 1);
-  const pageSize = Math.min(100, Math.max(1, parseInt(limit as string, 10) || 20));
+  const pageSize = Math.min(1000, Math.max(1, parseInt(limit as string, 10) || 20));
   const total = problems.length;
   const totalPages = Math.ceil(total / pageSize);
   const paginatedProblems = problems.slice((pageNum - 1) * pageSize, pageNum * pageSize);

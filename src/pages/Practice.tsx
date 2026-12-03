@@ -80,8 +80,8 @@ export const Practice: React.FC<PracticeProps> = ({ onNavigate }) => {
     setLoading(true);
     try {
       const params = new URLSearchParams({
-        page: String(currentPage),
-        limit: '20'
+        page: '1',
+        limit: '1000'
       });
       if (selectedPlatform !== 'ALL') params.set('platform', selectedPlatform);
       if (selectedDifficulty !== 'ALL') params.set('difficulty', selectedDifficulty);
