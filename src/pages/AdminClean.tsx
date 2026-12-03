@@ -14,6 +14,23 @@ interface AdminUser {
   links: Array<{ platform: string; username: string; verified: boolean }>;
 }
 
+const CATEGORY_SUBTOPICS: Record<string, string[]> = {
+  Arrays: ['Prefix Sum', 'Sliding Window', 'Two Pointers', 'Sorting', 'Kadane\'s Algorithm', 'Matrix', 'Binary Search'],
+  Strings: ['String Matching', 'Palindromes', 'Sliding Window', 'Trie', 'Regular Expressions'],
+  'Linked List': ['Singly Linked List', 'Doubly Linked List', 'Fast & Slow Pointers', 'Cycle Detection', 'Reversal', 'Merge'],
+  Stack: ['Monotonic Stack', 'Expression Evaluation', 'Parentheses', 'Next Greater Element'],
+  Queue: ['Simple Queue', 'Deque', 'Priority Queue', 'BFS Queue'],
+  Trees: ['Binary Tree', 'Binary Search Tree', 'Traversal', 'Lowest Common Ancestor', 'Height & Depth', 'AVL / Balanced Trees'],
+  Graphs: ['Breadth-First Search', 'Depth-First Search', 'Shortest Path', 'Minimum Spanning Tree', 'Topological Sort', 'Disjoint Set'],
+  'Dynamic Programming': ['1D DP', '2D DP', 'LIS', 'Knapsack', 'Interval DP', 'Bitmask DP', 'Memoization'],
+  Greedy: ['Activity Selection', 'Intervals', 'Huffman Coding', 'Proof-based Greedy'],
+  'Binary Search': ['Search in Sorted Array', 'Search in Rotated Array', 'Binary Search on Answer', 'Lower / Upper Bound'],
+  Backtracking: ['Subsets', 'Permutations', 'Combinations', 'N-Queens', 'Grid Backtracking'],
+  'Two Pointers': ['Opposite Ends', 'Same Direction', 'Partitioning', 'Triplets'],
+  Heaps: ['Min Heap', 'Max Heap', 'Heap Sort', 'K Largest / Smallest'],
+  'Hashing': ['Hash Map', 'Hash Set', 'Frequency Counting', 'Collision Handling'],
+};
+
 export const AdminClean: React.FC = () => {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState<'add' | 'bulk' | 'courses' | 'problems' | 'users' | 'leaderboard'>('add');
@@ -28,6 +45,7 @@ export const AdminClean: React.FC = () => {
   const [problemTitle, setProblemTitle] = useState('');
   const [problemUrl, setProblemUrl] = useState('');
   const [problemCategory, setProblemCategory] = useState('Arrays');
+  const [problemSubtopic, setProblemSubtopic] = useState('');
   const [problemDifficulty, setProblemDifficulty] = useState<'Easy' | 'Medium' | 'Hard'>('Easy');
   const [solutionUrl, setSolutionUrl] = useState('');
   const [courseTitle, setCourseTitle] = useState('');
@@ -107,6 +125,7 @@ export const AdminClean: React.FC = () => {
     const match = problemUrl.match(/\/problems\/([^/?#]+)/);
     const externalId = match ? match[1] : `problem_${Date.now()}`;
     const platform: 'LEETCODE' = 'LEETCODE';
+    const topics = Array.from(new Set([problemCategory.trim(), problemSubtopic.trim()].filter(Boolean)));
     setLoading(true);
     try {
       const res = await apiFetch('/api/admin/problems', {
@@ -118,8 +137,8 @@ export const AdminClean: React.FC = () => {
           title: problemTitle,
           url: problemUrl,
           difficulty: problemDifficulty,
-          topics: [problemCategory],
-          category: problemCategory,
+          topics,
+          category: problemCategory.trim(),
           youtubeUrl: solutionUrl,
           active: true,
         })
@@ -127,7 +146,7 @@ export const AdminClean: React.FC = () => {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to save problem');
       setMessage({ type: 'success', text: `Problem '${problemTitle}' added successfully.` });
-      setProblemTitle(''); setProblemUrl(''); setSolutionUrl(''); setProblemCategory('Arrays');
+      setProblemTitle(''); setProblemUrl(''); setSolutionUrl(''); setProblemCategory('Arrays'); setProblemSubtopic('');
     } catch (err) {
       setMessage({ type: 'error', text: (err as Error).message });
     } finally { setLoading(false); }
@@ -199,15 +218,18 @@ export const AdminClean: React.FC = () => {
     const title = window.prompt('Problem title', problem.title)?.trim();
     if (!title) return;
     const category = window.prompt('Concept category', problem.category || problem.topics[0] || 'General')?.trim() || 'General';
+    const currentSubtopic = problem.topics?.find(topic => topic !== category) || '';
+    const subtopic = window.prompt('Subtopic / section (optional)', currentSubtopic)?.trim() || '';
     const difficulty = window.prompt('Difficulty (Easy, Medium, Hard)', problem.difficulty)?.trim();
     if (!difficulty || !['Easy', 'Medium', 'Hard'].includes(difficulty)) {
       setMessage({ type: 'error', text: 'Difficulty must be Easy, Medium, or Hard.' });
       return;
     }
     const youtubeUrl = window.prompt('YouTube solution link', problem.youtubeUrl || '')?.trim() || '';
+    const topics = Array.from(new Set([category, subtopic].filter(Boolean)));
     const res = await apiFetch(`/api/admin/problems/${problem.id}`, {
       method: 'PUT', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title, difficulty, topics: [category], category, youtubeUrl, active: problem.active, url: problem.url }),
+      body: JSON.stringify({ title, difficulty, topics, category, youtubeUrl, active: problem.active, url: problem.url }),
     });
     const data = await res.json();
     if (!res.ok) { setMessage({ type: 'error', text: data.error || 'Failed to update problem.' }); return; }
@@ -302,13 +324,46 @@ export const AdminClean: React.FC = () => {
           <div className="grid gap-3 md:grid-cols-2">
             <input value={problemTitle} onChange={e => setProblemTitle(e.target.value)} placeholder="Question title" className="px-3.5 py-2 text-xs border border-slate-200 rounded-lg" />
             <input value={problemUrl} onChange={e => setProblemUrl(e.target.value)} placeholder="Question URL (LeetCode)" className="px-3.5 py-2 text-xs border border-slate-200 rounded-lg" />
-            <select value={problemCategory} onChange={e => setProblemCategory(e.target.value)} className="px-3.5 py-2 text-xs border border-slate-200 rounded-lg">
-              {['Arrays','Strings','Linked List','Stack','Queue','Trees','Graphs','Dynamic Programming','Greedy','Binary Search','Backtracking','Two Pointers','Other'].map(category => <option key={category}>{category}</option>)}
-            </select>
+            <div>
+              <label className="block text-[11px] font-medium text-slate-600 mb-1">Category</label>
+              <input
+                list="problem-categories"
+                value={problemCategory}
+                onChange={e => {
+                  setProblemCategory(e.target.value);
+                  setProblemSubtopic('');
+                }}
+                placeholder="Type or choose a category"
+                className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-lg"
+              />
+              <datalist id="problem-categories">
+                {Object.keys(CATEGORY_SUBTOPICS).map(category => <option key={category} value={category} />)}
+              </datalist>
+            </div>
+            <div>
+              <label className="block text-[11px] font-medium text-slate-600 mb-1">Subtopic / Section</label>
+              {CATEGORY_SUBTOPICS[problemCategory]?.length ? (
+                <select
+                  value={problemSubtopic}
+                  onChange={e => setProblemSubtopic(e.target.value)}
+                  className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-lg"
+                >
+                  <option value="">Select a subtopic (optional)</option>
+                  {CATEGORY_SUBTOPICS[problemCategory].map(subtopic => <option key={subtopic}>{subtopic}</option>)}
+                </select>
+              ) : (
+                <input
+                  value={problemSubtopic}
+                  onChange={e => setProblemSubtopic(e.target.value)}
+                  placeholder="Type a subtopic / section"
+                  className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-lg"
+                />
+              )}
+            </div>
             <select value={problemDifficulty} onChange={e => setProblemDifficulty(e.target.value as 'Easy'|'Medium'|'Hard')} className="px-3.5 py-2 text-xs border border-slate-200 rounded-lg">
               <option>Easy</option><option>Medium</option><option>Hard</option>
             </select>
-            <input value={solutionUrl} onChange={e => setSolutionUrl(e.target.value)} placeholder="YouTube solution link" className="md:col-span-2 px-3.5 py-2 text-xs border border-slate-200 rounded-lg" />
+            <input value={solutionUrl} onChange={e => setSolutionUrl(e.target.value)} placeholder="YouTube solution link" className="px-3.5 py-2 text-xs border border-slate-200 rounded-lg" />
           </div>
           <button onClick={saveProblem} disabled={loading} className="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 rounded-lg">{loading ? 'Saving...' : 'Add Question'}</button>
         </div>
