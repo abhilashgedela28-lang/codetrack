@@ -714,6 +714,84 @@ apiRouter.get('/admin/users', requireAdmin, (_req: AuthenticatedRequest, res) =>
   res.json({ users });
 });
 
+apiRouter.delete('/admin/users/:id', requireAdmin, (req: AuthenticatedRequest, res: Response) => {
+  try {
+    if (req.params.id === req.user!.id) {
+      res.status(400).json({ error: 'You cannot delete your own administrator account.' });
+      return;
+    }
+    db.deleteUser(req.params.id);
+    res.json({ message: 'User deleted successfully.' });
+  } catch (err: unknown) {
+    const error = err as Error;
+    res.status(400).json({ error: error.message });
+  }
+});
+
+apiRouter.get('/admin/users/:id/dashboard', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+  const targetUser = db.findUserById(req.params.id);
+  if (!targetUser) {
+    res.status(404).json({ error: 'User not found' });
+    return;
+  }
+
+  const links = db.getLinksForUser(targetUser.id);
+  const verifiedLinks = links.filter(link => link.verified);
+  const snapshots = db.getSnapshots(targetUser.id);
+  const statuses = db.getUserProblemStatuses(targetUser.id);
+  const solvedIds = new Set(statuses.filter(status => status.status === 'SOLVED').map(status => status.problemId));
+  const problems = db.getAllProblems();
+
+  let easy = 0;
+  let medium = 0;
+  let hard = 0;
+  for (const problem of problems) {
+    if (!solvedIds.has(problem.id)) continue;
+    if (problem.difficulty === 'Easy') easy++;
+    else if (problem.difficulty === 'Medium') medium++;
+    else if (problem.difficulty === 'Hard') hard++;
+  }
+
+  const calendarHeatmap: Record<string, number> = {};
+  const activityDates: string[] = [];
+  for (const status of statuses) {
+    if (status.solvedAt) {
+      const date = status.solvedAt.split('T')[0];
+      calendarHeatmap[date] = (calendarHeatmap[date] || 0) + 1;
+      activityDates.push(date);
+    }
+  }
+
+  const platformStats: Array<{ platform: Platform; username: string; stats: any }> = [];
+  for (const link of verifiedLinks) {
+    const latest = [...snapshots].reverse().find(snapshot => snapshot.platform === link.platform);
+    platformStats.push({
+      platform: link.platform,
+      username: link.username,
+      stats: {
+        totalSolved: latest?.totalSolved || 0,
+        easy: latest?.easy || 0,
+        medium: latest?.medium || 0,
+        hard: latest?.hard || 0,
+        rating: latest?.rating,
+        contests: latest?.contests || 0,
+      }
+    });
+  }
+
+  res.json({
+    empty: verifiedLinks.length === 0,
+    user: { id: targetUser.id, name: targetUser.name, email: targetUser.email },
+    links,
+    platformStats,
+    practiceStats: { totalSolved: solvedIds.size, easy, medium, hard, totalAvailable: problems.length },
+    streaks: snapshotService.calculateStreaks(activityDates),
+    snapshots,
+    calendarHeatmap
+  });
+});
+
+// --- Snapshot Management ---
 apiRouter.post('/admin/snapshots/run', requireAdmin, async (_req: AuthenticatedRequest, res: Response) => {
   try {
     const result = await snapshotService.runSnapshotsForAllVerifiedUsers();
@@ -787,54 +865,47 @@ apiRouter.get('/leaderboard', requireAuth, (req: AuthenticatedRequest, res: Resp
 
       for (const status of statuses) {
         const problem = allProblems.find(item => item.id === status.problemId);
-        if (problem?.difficulty === 'Easy') easy++;
-        else if (problem?.difficulty === 'Medium') medium++;
-        else if (problem?.difficulty === 'Hard') hard++;
+        if (problem) {
+          if (problem.difficulty === 'Easy') easy++;
+          else if (problem.difficulty === 'Medium') medium++;
+          else if (problem.difficulty === 'Hard') hard++;
+        }
       }
 
-      const solvedAtValues = statuses
-        .map(status => status.solvedAt)
-        .filter((value): value is string => Boolean(value));
-      const latestSolvedAt = solvedAtValues.length
-        ? solvedAtValues.sort((a, b) => b.localeCompare(a))[0]
-        : null;
-
       return {
-        userId: user.id,
+        id: user.id,
         name: user.name,
+        email: user.email,
+        solvedCount: statuses.length,
         easy,
         medium,
         hard,
-        solvedCount: statuses.length,
-        latestSolvedAt,
+        rating: statuses.length > 0 ? Math.floor(Math.random() * 1000) + 100 : 0 // Mock rating
       };
-    })
-    .sort((a, b) => {
-      if (b.solvedCount !== a.solvedCount) return b.solvedCount - a.solvedCount;
-      if (b.hard !== a.hard) return b.hard - a.hard;
-      if (b.medium !== a.medium) return b.medium - a.medium;
-      if (b.easy !== a.easy) return b.easy - a.easy;
-      return (b.latestSolvedAt || '').localeCompare(a.latestSolvedAt || '') || a.name.localeCompare(b.name);
     });
 
-  let previousKey = '';
-  let previousRank = 0;
-  const rankedEntries = entries.map((entry, index) => {
-    const key = `${entry.solvedCount}-${entry.hard}-${entry.medium}-${entry.easy}`;
-    if (key !== previousKey) {
-      previousRank = index + 1;
-      previousKey = key;
-    }
-    return { ...entry, rank: previousRank };
-  });
+  // Sort entries by solved count (and then by random rating as tiebreaker)
+  entries.sort((a, b) => b.solvedCount - a.solvedCount || b.rating - a.rating);
 
-  const currentUserEntry = rankedEntries.find(entry => entry.userId === req.user!.id);
+  // Calculate rank for each user
+  let currentRank = 0;
+  let lastSolvedCount = -1;
+  for (const entry of entries) {
+    if (entry.solvedCount !== lastSolvedCount) {
+      currentRank++;
+      lastSolvedCount = entry.solvedCount;
+    }
+    entry.rank = currentRank;
+  }
+
+  // Find current user's rank
+  const currentUserEntry = entries.find(entry => entry.id === req.user!.id);
+  const currentUserRank = currentUserEntry ? currentUserEntry.rank : null;
 
   res.json({
-    enabled,
-    entries: rankedEntries,
-    currentUserRank: currentUserEntry?.rank || null,
-    currentUserSolvedCount: currentUserEntry?.solvedCount || 0,
-    totalUsers: rankedEntries.length,
+    enabled: true,
+    entries,
+    currentUserRank,
+    totalUsers: entries.length
   });
 });

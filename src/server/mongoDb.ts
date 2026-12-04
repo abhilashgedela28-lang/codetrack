@@ -145,6 +145,19 @@ class MongoDatabase {
     const user: User = { id: `usr_${Math.random().toString(36).slice(2, 9)}`, name, email: email.toLowerCase(), passwordHash, role, createdAt: new Date().toISOString() };
     this.data.users.push(user); this.scheduleFlush(); return user;
   }
+  public deleteUser(id: string) {
+    const user = this.data.users.find(u => u.id === id);
+    if (!user) throw new Error('User not found');
+    if (user.role === 'ADMIN') throw new Error('Administrator accounts cannot be deleted');
+    this.data.users = this.data.users.filter(u => u.id !== id);
+    this.data.platformLinks = this.data.platformLinks.filter(l => l.userId !== id);
+    this.data.userProblemStatus = this.data.userProblemStatus.filter(s => s.userId !== id);
+    this.data.userSnapshots = this.data.userSnapshots.filter(s => s.userId !== id);
+    this.data.syncLogs = this.data.syncLogs.filter(s => s.userId !== id);
+    this.data.dailySyncCounters = this.data.dailySyncCounters.filter(c => c.userId !== id);
+    this.scheduleFlush();
+    return user;
+  }
   public getLinksForUser(userId: string) { return this.data.platformLinks.filter(l => l.userId === userId); }
   public getLink(userId: string, platform: Platform) { return this.data.platformLinks.find(l => l.userId === userId && l.platform === platform); }
   public findVerifiedLinkByUsername(platform: Platform, username: string) { return this.data.platformLinks.find(l => l.platform === platform && l.verified && l.username.toLowerCase() === username.toLowerCase()); }

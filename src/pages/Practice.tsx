@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext.js';
 import { Problem, Platform, Difficulty } from '../types/client.js';
-import { ExternalLink, RefreshCw, CheckCircle2, Clock, AlertCircle, Search, Filter, ShieldAlert, ChevronDown, Pencil } from 'lucide-react';
+import { ExternalLink, RefreshCw, CheckCircle2, Clock, AlertCircle, Search, Filter, ShieldAlert, ChevronDown, Pencil, ArrowUp, ArrowDown } from 'lucide-react';
 import { apiFetch } from '../utils/api.js';
 
 interface PracticeProps {
@@ -226,6 +226,11 @@ export const Practice: React.FC<PracticeProps> = ({ onNavigate }) => {
     return groups;
   }, {});
 
+  const [subtopicOrder, setSubtopicOrder] = useState<Record<string, string[]>>(() => {
+    try { return JSON.parse(localStorage.getItem('codetrack-subtopic-order') || '{}'); }
+    catch { return {}; }
+  });
+
   const updateSectionName = async (category: string, subtopic: string | null, newName: string) => {
     if (!isAdmin || !newName.trim()) return;
     const name = newName.trim();
@@ -268,6 +273,61 @@ export const Practice: React.FC<PracticeProps> = ({ onNavigate }) => {
   const renameSubtopic = (category: string, subtopic: string) => {
     const value = window.prompt('Rename subsection', subtopic)?.trim();
     if (value && value !== subtopic) void updateSectionName(category, subtopic, value);
+  };
+
+  const orderedSubtopics = (category: string, subtopics: Record<string, Problem[]>) => {
+    const names = Object.keys(subtopics);
+    const saved = subtopicOrder[category] || [];
+    return [...names].sort((a, b) => {
+      const ai = saved.indexOf(a);
+      const bi = saved.indexOf(b);
+      if (ai === -1 && bi === -1) return names.indexOf(a) - names.indexOf(b);
+      if (ai === -1) return 1;
+      if (bi === -1) return -1;
+      return ai - bi;
+    });
+  };
+
+  const moveSubtopic = (category: string, subtopic: string, direction: -1 | 1) => {
+    if (!isAdmin) return;
+    const names = orderedSubtopics(category, conceptGroups[category]);
+    const index = names.indexOf(subtopic);
+    const nextIndex = index + direction;
+    if (index < 0 || nextIndex < 0 || nextIndex >= names.length) return;
+    [names[index], names[nextIndex]] = [names[nextIndex], names[index]];
+    const next = { ...subtopicOrder, [category]: names };
+    setSubtopicOrder(next);
+    localStorage.setItem('codetrack-subtopic-order', JSON.stringify(next));
+  };
+
+  // Reorder problems within a subtopic
+  const handleReorder = async (subtopic: string, fromIndex: number, toIndex: number) => {
+    const subtopicProblems = conceptGroups[problems[0].category || 'General'][subtopic];
+    const updatedProblems = Array.from(subtopicProblems);
+    const [movedProblem] = updatedProblems.splice(fromIndex, 1);
+    updatedProblems.splice(toIndex, 0, movedProblem);
+
+    // Update local state optimistically
+    setProblems(prev =>
+      prev.map(p => (p.id === movedProblem.id ? { ...p, topics: updatedProblems.map(problem => problem.topics?.[0]).filter(Boolean) as string[] } : p))
+    );
+
+    try {
+      // Send new order to server
+      await apiFetch(`/api/admin/problems/reorder`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          problemId: movedProblem.id,
+          newOrder: updatedProblems.map(prob => prob.id),
+        }),
+      });
+      setToastMessage({ type: 'success', text: 'Problems reordered successfully.' });
+    } catch (error) {
+      setToastMessage({ type: 'error', text: 'Failed to reorder problems. Please try again.' });
+      // Revert local state on error
+      setProblems(prev => prev.map(p => (p.id === movedProblem.id ? { ...p, topics: subtopicProblems } : p)));
+    }
   };
 
   return (
@@ -481,8 +541,10 @@ export const Practice: React.FC<PracticeProps> = ({ onNavigate }) => {
               </summary>
 
               <div className="border-t border-slate-700/70 p-3 sm:p-4 space-y-3">
-                {Object.entries(subtopics).map(([subtopic, subtopicProblems]) => (
-                  <details key={subtopic} open={subtopic === Object.keys(subtopics)[0]} className="group/subtopic rounded-xl border border-slate-700/80 bg-slate-950/50 overflow-hidden">
+                {orderedSubtopics(category, subtopics).map(subtopic => {
+                  const subtopicProblems = subtopics[subtopic];
+                  return (
+                  <details key={subtopic} open={subtopic === orderedSubtopics(category, subtopics)[0]} className="group/subtopic rounded-xl border border-slate-700/80 bg-slate-950/50 overflow-hidden">
                     <summary className="cursor-pointer list-none px-4 py-3 flex items-center justify-between gap-3 select-none bg-slate-800/40 hover:bg-slate-800/70 transition-colors">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span className="w-2 h-2 rounded-full bg-cyan-400 shrink-0" />
@@ -493,14 +555,11 @@ export const Practice: React.FC<PracticeProps> = ({ onNavigate }) => {
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
                         {isAdmin && (
-                          <button
-                            type="button"
-                            onClick={(event) => { event.preventDefault(); renameSubtopic(category, subtopic); }}
-                            className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/10"
-                            aria-label={`Rename ${subtopic} subsection`}
-                          >
-                            <Pencil className="w-3.5 h-3.5" />
-                          </button>
+                          <>
+                            <button type="button" onClick={(event) => { event.preventDefault(); moveSubtopic(category, subtopic, -1); }} className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/10" aria-label={`Move ${subtopic} up`}><ArrowUp className="w-3.5 h-3.5" /></button>
+                            <button type="button" onClick={(event) => { event.preventDefault(); moveSubtopic(category, subtopic, 1); }} className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/10" aria-label={`Move ${subtopic} down`}><ArrowDown className="w-3.5 h-3.5" /></button>
+                            <button type="button" onClick={(event) => { event.preventDefault(); renameSubtopic(category, subtopic); }} className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/10" aria-label={`Rename ${subtopic} subsection`}><Pencil className="w-3.5 h-3.5" /></button>
+                          </>
                         )}
                         <ChevronDown className="w-4 h-4 text-slate-400 transition-transform group-open/subtopic:rotate-180" />
                       </div>
@@ -534,7 +593,8 @@ export const Practice: React.FC<PracticeProps> = ({ onNavigate }) => {
                       ))}
                     </div>
                   </details>
-                ))}
+                  );
+                })}
               </div>
             </details>
           ))}

@@ -79,6 +79,7 @@ export interface UserSnapshot {
 
 export interface DashboardData {
   empty: boolean;
+  user?: { id: string; name: string; email: string };
   links: PlatformLink[];
   platformStats: Array<{
     platform: Platform;

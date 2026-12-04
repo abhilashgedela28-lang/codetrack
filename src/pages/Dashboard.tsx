@@ -7,9 +7,10 @@ import { apiFetch } from '../utils/api.js';
 
 interface DashboardProps {
   onNavigate: (tab: string) => void;
+  targetUserId?: string;
 }
 
-export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
+export const Dashboard: React.FC<DashboardProps> = ({ onNavigate, targetUserId }) => {
   const { user, links, refreshUser } = useAuth();
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -22,9 +23,9 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
   const fetchDashboard = async () => {
     try {
       setError(null);
-      const res = await apiFetch('/api/dashboard');
+      const res = await apiFetch(targetUserId ? `/api/admin/users/${targetUserId}/dashboard` : '/api/dashboard');
       if (!res.ok) {
-        throw new Error('Failed to load dashboard data');
+        throw new Error(targetUserId ? 'Failed to load this user dashboard' : 'Failed to load dashboard data');
       }
       const json = await res.json();
       setData(json);
@@ -98,6 +99,25 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             <div className="h-28 bg-slate-200 rounded-xl"></div>
           </div>
           <div className="h-64 bg-slate-200 rounded-xl"></div>
+        </div>
+      </div>
+    );
+  }
+
+  if (targetUserId && (!data || data.empty || data.links.filter(l => l.verified).length === 0)) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 py-12">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+          <h2 className="text-xl font-bold text-slate-900">{data?.user?.name || 'User'} Dashboard</h2>
+          <p className="text-xs text-slate-500">This user has not linked and verified a platform account yet.</p>
+          {data?.practiceStats && (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div className="p-3 rounded-lg bg-slate-50"><div className="text-xs text-slate-500">Practice Solved</div><b className="text-lg text-slate-900">{data.practiceStats.totalSolved}</b></div>
+              <div className="p-3 rounded-lg bg-slate-50"><div className="text-xs text-slate-500">Easy</div><b className="text-lg text-slate-900">{data.practiceStats.easy}</b></div>
+              <div className="p-3 rounded-lg bg-slate-50"><div className="text-xs text-slate-500">Medium</div><b className="text-lg text-slate-900">{data.practiceStats.medium}</b></div>
+              <div className="p-3 rounded-lg bg-slate-50"><div className="text-xs text-slate-500">Hard</div><b className="text-lg text-slate-900">{data.practiceStats.hard}</b></div>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -181,7 +201,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
         <div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Personal Dashboard</h1>
           <p className="text-xs text-slate-500 mt-1">
-            Tracking profile for <span className="font-semibold text-slate-700">{user?.name}</span> ({user?.email})
+            Tracking profile for <span className="font-semibold text-slate-700">{targetUserId ? data?.user?.name : user?.name}</span> ({targetUserId ? data?.user?.email : user?.email})
           </p>
         </div>
         <div className="flex items-center gap-3">

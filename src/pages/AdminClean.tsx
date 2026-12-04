@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext.js';
 import { apiFetch } from '../utils/api.js';
-import { AlertCircle, CheckCircle2, ExternalLink, Layers, Pencil, PlusCircle, RefreshCw, Trash2, Trophy, Users, Video } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ExternalLink, Eye, Layers, Pencil, PlusCircle, RefreshCw, Trash2, Trophy, Users, Video } from 'lucide-react';
 import { Problem } from '../types/client.js';
+import { Dashboard } from './Dashboard.js';
 
 interface AdminUser {
   id: string;
@@ -55,6 +56,7 @@ export const AdminClean: React.FC = () => {
   const [videoTitle, setVideoTitle] = useState('');
   const [videoUrl, setVideoUrl] = useState('');
   const [courseSections, setCourseSections] = useState<any[]>([]);
+  const [selectedUser, setSelectedUser] = useState<AdminUser | null>(null);
 
   const loadUsers = async () => {
     const res = await apiFetch('/api/admin/users');
@@ -287,6 +289,23 @@ export const AdminClean: React.FC = () => {
     } catch (err) { setMessage({ type: 'error', text: (err as Error).message }); } finally { setLoading(false); }
   };
 
+  const deleteUser = async (item: AdminUser) => {
+    if (item.role === 'ADMIN') {
+      setMessage({ type: 'error', text: 'Administrator accounts cannot be removed.' });
+      return;
+    }
+    if (!window.confirm(`Remove ${item.name} and all of their account data?`)) return;
+    try {
+      const res = await apiFetch(`/api/admin/users/${item.id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to remove user');
+      setMessage({ type: 'success', text: 'User removed successfully.' });
+      await loadUsers();
+    } catch (err) {
+      setMessage({ type: 'error', text: (err as Error).message });
+    }
+  };
+
   const tabs = [
     { id: 'add' as const, label: 'Add Problem', icon: PlusCircle },
     { id: 'bulk' as const, label: 'Bulk Import', icon: Layers },
@@ -317,6 +336,15 @@ export const AdminClean: React.FC = () => {
           </button>
         ))}
       </div>
+
+      {selectedUser && (
+        <div className="fixed inset-0 z-50 bg-slate-950/70 p-3 sm:p-6 overflow-y-auto">
+          <div className="max-w-7xl mx-auto min-h-full bg-slate-50 rounded-2xl shadow-2xl relative">
+            <button onClick={() => setSelectedUser(null)} className="absolute right-4 top-4 z-10 px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow">Close Dashboard</button>
+            <Dashboard onNavigate={() => {}} targetUserId={selectedUser.id} />
+          </div>
+        </div>
+      )}
 
       {activeTab === 'add' && (
         <div className="bg-white p-6 rounded-xl border border-slate-200 space-y-4">
@@ -385,10 +413,19 @@ export const AdminClean: React.FC = () => {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="border-y border-slate-200 bg-slate-50"><tr><th className="p-3">User</th><th>Role</th><th>Practice Solved</th><th>Joined</th></tr></thead>
+              <thead className="border-y border-slate-200 bg-slate-50"><tr><th className="p-3">User</th><th>Role</th><th>Practice Solved</th><th>Joined</th><th className="text-right p-3">Actions</th></tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {users.map(item => (
-                  <tr key={item.id}><td className="p-3"><b>{item.name}</b><div className="text-slate-400">{item.email}</div></td><td>{item.role}</td><td className="font-bold">{item.solvedCount}</td><td>{new Date(item.createdAt).toLocaleDateString()}</td></tr>
+                  <tr key={item.id}>
+                    <td className="p-3"><b>{item.name}</b><div className="text-slate-400">{item.email}</div></td>
+                    <td>{item.role}</td>
+                    <td className="font-bold">{item.solvedCount}</td>
+                    <td>{new Date(item.createdAt).toLocaleDateString()}</td>
+                    <td className="p-3"><div className="flex justify-end gap-1">
+                      {item.role !== 'ADMIN' && <button onClick={() => setSelectedUser(item)} className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg" title="View dashboard"><Eye className="w-4 h-4" /></button>}
+                      {item.role !== 'ADMIN' && <button onClick={() => deleteUser(item)} className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg" title="Remove user"><Trash2 className="w-4 h-4" /></button>}
+                    </div></td>
+                  </tr>
                 ))}
               </tbody>
             </table>
