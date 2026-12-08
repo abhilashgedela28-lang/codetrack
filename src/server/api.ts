@@ -714,14 +714,31 @@ apiRouter.get('/admin/users', requireAdmin, (_req: AuthenticatedRequest, res) =>
   res.json({ users });
 });
 
-apiRouter.delete('/admin/users/:id', requireAdmin, (req: AuthenticatedRequest, res: Response) => {
+apiRouter.put('/admin/users/:id', requireAdmin, (req: AuthenticatedRequest, res: Response) => {
   try {
-    if (req.params.id === req.user!.id) {
-      res.status(400).json({ error: 'You cannot delete your own administrator account.' });
-      return;
+    const { name, email, role, password } = req.body ?? {};
+    const updates: { name?: string; email?: string; role?: 'USER' | 'ADMIN'; passwordHash?: string } = {};
+
+    if (name !== undefined) {
+      if (typeof name !== 'string' || !name.trim()) throw new Error('Name cannot be empty.');
+      updates.name = name.trim();
     }
-    db.deleteUser(req.params.id);
-    res.json({ message: 'User deleted successfully.' });
+    if (email !== undefined) {
+      if (typeof email !== 'string' || !/^\S+@\S+\.\S+$/.test(email.trim())) throw new Error('A valid email address is required.');
+      updates.email = email.trim().toLowerCase();
+    }
+    if (role !== undefined) {
+      if (role !== 'USER' && role !== 'ADMIN') throw new Error('Role must be USER or ADMIN.');
+      if (req.params.id === req.user!.id && role !== 'ADMIN') throw new Error('You cannot remove your own administrator role.');
+      updates.role = role;
+    }
+    if (password !== undefined && String(password).trim()) {
+      if (String(password).trim().length < 6) throw new Error('Password must be at least 6 characters.');
+      updates.passwordHash = AuthService.hashPassword(String(password).trim());
+    }
+
+    const updated = db.updateUser(req.params.id, updates);
+    res.json({ message: 'User updated successfully.', user: sanitizeUser(updated) });
   } catch (err: unknown) {
     const error = err as Error;
     res.status(400).json({ error: error.message });
@@ -872,22 +889,27 @@ apiRouter.get('/leaderboard', requireAuth, (req: AuthenticatedRequest, res: Resp
         }
       }
 
+      const latestSolvedAt = statuses
+        .filter(status => status.solvedAt)
+        .map(status => status.solvedAt!)
+        .sort()
+        .at(-1) || null;
+
       return {
-        id: user.id,
+        userId: user.id,
         name: user.name,
         email: user.email,
         solvedCount: statuses.length,
         easy,
         medium,
         hard,
-        rating: statuses.length > 0 ? Math.floor(Math.random() * 1000) + 100 : 0 // Mock rating
+        latestSolvedAt,
+        rating: statuses.length > 0 ? Math.floor(Math.random() * 1000) + 100 : 0
       };
     });
 
-  // Sort entries by solved count (and then by random rating as tiebreaker)
   entries.sort((a, b) => b.solvedCount - a.solvedCount || b.rating - a.rating);
 
-  // Calculate rank for each user
   let currentRank = 0;
   let lastSolvedCount = -1;
   for (const entry of entries) {
@@ -895,17 +917,33 @@ apiRouter.get('/leaderboard', requireAuth, (req: AuthenticatedRequest, res: Resp
       currentRank++;
       lastSolvedCount = entry.solvedCount;
     }
-    entry.rank = currentRank;
+    (entry as typeof entry & { rank: number }).rank = currentRank;
   }
 
-  // Find current user's rank
-  const currentUserEntry = entries.find(entry => entry.id === req.user!.id);
+  const currentUserEntry = entries.find(entry => entry.userId === req.user!.id) as (typeof entries[number] & { rank: number }) | undefined;
   const currentUserRank = currentUserEntry ? currentUserEntry.rank : null;
+  const currentUserSolvedCount = currentUserEntry ? currentUserEntry.solvedCount : 0;
 
   res.json({
     enabled: true,
     entries,
     currentUserRank,
+    currentUserSolvedCount,
     totalUsers: entries.length
   });
+});
+
+// --- Admin User Management ---
+apiRouter.delete('/admin/users/:id', requireAdmin, (req: AuthenticatedRequest, res: Response) => {
+  try {
+    if (req.params.id === req.user!.id) {
+      res.status(400).json({ error: 'You cannot delete your own administrator account.' });
+      return;
+    }
+    db.deleteUser(req.params.id);
+    res.json({ message: 'User deleted successfully.' });
+  } catch (err: unknown) {
+    const error = err as Error;
+    res.status(400).json({ error: error.message });
+  }
 });

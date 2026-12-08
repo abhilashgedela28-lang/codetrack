@@ -306,6 +306,36 @@ export const AdminClean: React.FC = () => {
     }
   };
 
+  const editUser = async (item: AdminUser) => {
+    const name = window.prompt('User name', item.name)?.trim();
+    if (!name) return;
+    const email = window.prompt('Email address', item.email)?.trim();
+    if (!email) return;
+    const roleInput = window.prompt('Role (USER or ADMIN)', item.role)?.trim().toUpperCase();
+    if (roleInput !== 'USER' && roleInput !== 'ADMIN') {
+      setMessage({ type: 'error', text: 'Role must be USER or ADMIN.' });
+      return;
+    }
+    const password = window.prompt('New password (leave blank to keep current password)', '')?.trim() || '';
+
+    try {
+      setLoading(true);
+      const res = await apiFetch(`/api/admin/users/${item.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, role: roleInput, password: password || undefined })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to update user');
+      setMessage({ type: 'success', text: 'User details updated successfully.' });
+      await loadUsers();
+    } catch (err) {
+      setMessage({ type: 'error', text: (err as Error).message });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const tabs = [
     { id: 'add' as const, label: 'Add Problem', icon: PlusCircle },
     { id: 'bulk' as const, label: 'Bulk Import', icon: Layers },
@@ -423,6 +453,7 @@ export const AdminClean: React.FC = () => {
                     <td>{new Date(item.createdAt).toLocaleDateString()}</td>
                     <td className="p-3"><div className="flex justify-end gap-1">
                       {item.role !== 'ADMIN' && <button onClick={() => setSelectedUser(item)} className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg" title="View dashboard"><Eye className="w-4 h-4" /></button>}
+                      <button onClick={() => editUser(item)} className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg" title="Edit user details"><Pencil className="w-4 h-4" /></button>
                       {item.role !== 'ADMIN' && <button onClick={() => deleteUser(item)} className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg" title="Remove user"><Trash2 className="w-4 h-4" /></button>}
                     </div></td>
                   </tr>
@@ -470,7 +501,7 @@ export const AdminClean: React.FC = () => {
           <div>
             <h3 className="text-sm font-semibold text-slate-900 mb-3">Top Performers</h3>
             <div className="space-y-2">
-              {users.filter(item => item.role !== 'ADMIN').sort((a, b) => b.solvedCount - a.solvedCount).slice(0, 10).map((item, index) => (
+              {users.filter(item => item.role !== 'ADMIN').sort((a, b) => b.solvedCount - a.solvedCount).map((item, index) => (
                 <div key={item.id} className="flex items-center justify-between rounded-lg bg-slate-50 px-4 py-3 text-xs">
                   <div><b>#{index + 1} {item.name}</b><div className="text-slate-400">{item.email}</div></div>
                   <b className="text-emerald-600">{item.solvedCount} solved</b>

@@ -196,6 +196,19 @@ class MongoDatabase {
   public addSyncLog(log: Omit<SyncLog, 'id'>) { const item: SyncLog = { ...log, id: `log_${Math.random().toString(36).slice(2, 9)}` }; this.data.syncLogs.push(item); if (this.data.syncLogs.length > 1000) this.data.syncLogs = this.data.syncLogs.slice(-1000); this.scheduleFlush(); }
   public isLeaderboardEnabled() { return this.data.leaderboardEnabled === true; }
   public setLeaderboardEnabled(enabled: boolean) { this.data.leaderboardEnabled = enabled; this.data.leaderboardSettingExplicit = true; this.scheduleFlush(); }
+  public updateUser(id: string, updates: Partial<Pick<User, 'name' | 'email' | 'role' | 'passwordHash'>>) {
+    const index = this.data.users.findIndex(user => user.id === id);
+    if (index < 0) throw new Error('User not found');
+
+    if (updates.email) {
+      const existing = this.data.users.find(user => user.id !== id && user.email.toLowerCase() === updates.email!.toLowerCase());
+      if (existing) throw new Error('Email is already registered to another user');
+    }
+
+    this.data.users[index] = { ...this.data.users[index], ...updates, email: updates.email?.toLowerCase() || this.data.users[index].email };
+    this.scheduleFlush();
+    return this.data.users[index];
+  }
 }
 
 export const mongoDb = new MongoDatabase();
